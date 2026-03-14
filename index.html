@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐟Fischer's変換ツール🐟</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f0f8ff; /* 少し爽やかな水色の背景 */
+      }
+
+      .fischers-image {
+        display: block;
+        margin: 0 auto 20px auto; /* 画像を真ん中に配置し、下部に余白を作る */
+        max-width: 100%; /* スマホの画面でもはみ出さないようにする */
+        border-radius: 8px; /* 角を少し丸くして柔らかい印象に */
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* ふんわりとした影をつける */
+      }
+
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+        height: 150px;
+      }
+      button {
+        background-color: #f39c12; /* オレンジ */
+        color: white;
+        padding: 15px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        width: 100%;
+        font-weight: bold;
+      }
+      button:hover {
+        background-color: #e67e22; /* マウスを乗せると少し濃いオレンジに */
+      }
+      .action-buttons {
+        display: flex; /* ボタンを横に並べる魔法 */
+        gap: 10px; /* ボタンとボタンの隙間 */
+      }
+      .sub-btn {
+        flex: 1; /* 2つのボタンを同じ幅（50%ずつ）にする */
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+      }
+      .copy-btn {
+        background-color: #000000; /* 黒 */
+      }
+      .copy-btn:hover {
+        background-color: #333333; /* マウスを乗せた時は少し薄い黒 */
+      }
+      .tweet-btn {
+        background-color: #000000; /* X(Twitter)の黒 */
+      }
+      .tweet-btn:hover {
+        background-color: #333333;
+      }
+      .rules {
+        background-color: #fff;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        color: #555;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      /* サインのデザイン */
+      .author-credit {
+        text-align: right; /* 右寄せにします */
+        margin-top: 20px;
+        font-size: 14px;
+        color: #333; /* 文字の色 */
+      }
+    </style>
+  </head>
+  <body>
+    <h2>🐟Fischer's変換ツール🐟</h2>
+
+    <img src="fischers.jpg" alt="変換ルールの画像" class="fischers-image" />
+    <div class="rules">
+      <strong>【変換ルール】</strong><br />
+      努力→シルクロード / 愛→ンダホ / 真剣→マサイ / 癒し→モトキ / 個性→ダーマ / 思いやり→ザカオ /
+      情熱→ぺけたん / 一生→Fischer's
+    </div>
+
+    <label for="inputText">元の文章を入力してください:</label>
+    <textarea id="inputText">
+人の一生は、愛と思いやりを持って支え合っていくものだ。
+自分の個性を大切にし、何事にも真剣に努力する情熱があれば、その姿はきっと、周りの人にとっての癒しになるだろう。</textarea
+    >
+
+    <button onclick="replaceText()">変換する！</button>
+
+    <label for="outputText" style="display: block; margin-top: 20px">結果:</label>
+    <textarea id="outputText" readonly></textarea>
+    <div class="action-buttons">
+      <button class="sub-btn copy-btn" onclick="copyResult()">コピー</button>
+      <button class="sub-btn tweet-btn" onclick="tweetResult()">ツイート</button>
+    </div>
+    <div class="author-credit">Created by restless</div>
+    <script>
+      function replaceText() {
+        // 変換する言葉のリスト（辞書）を作ります
+        const wordsMap = {
+          努力: "シルクロード",
+          愛: "ンダホ",
+          真剣: "マサイ",
+          癒し: "モトキ",
+          個性: "ダーマ",
+          思いやり: "ザカオ",
+          情熱: "ぺけたん",
+          一生: "Fischer's",
+        };
+
+        // 入力された文字を取得する
+        let text = document.getElementById("inputText").value;
+
+        // wordsMapに登録された言葉を順番にすべて変換する
+        for (let key in wordsMap) {
+          // splitとjoinを使って、文章中の対象の言葉をすべて入れ替える
+          text = text.split(key).join(wordsMap[key]);
+        }
+
+        // 結果を下のボックスに表示する
+        document.getElementById("outputText").value = text;
+      }
+
+      function copyResult() {
+        const text = document.getElementById("outputText").value;
+        if (text === "") {
+          alert("コピーする文章がありません。先に変換してください。");
+          return;
+        }
+        // クリップボード（パソコンの記憶領域）にテキストをコピーする命令
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+            alert("コピーしました！");
+          })
+          .catch((err) => {
+            alert("コピーに失敗しました。");
+          });
+      }
+
+      // ツイート（Xシェア）機能のプログラム
+      function tweetResult() {
+        const text = document.getElementById("outputText").value;
+        if (text === "") {
+          alert("ツイートする文章がありません。先に変換してください。");
+          return;
+        }
+
+        // 今開いているサイトのURLを自動で取得する
+        const pageUrl = window.location.href;
+
+        // 文章 ＋ 改行 ＋ ハッシュタグ ＋ 改行 ＋ URL を合体させる
+        const tweetText = text + "\n#Fischers変換ツール\n" + pageUrl;
+
+        // URLで使える安全な文字に変換して、Xの投稿画面を開く
+        const tweetUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText);
+        window.open(tweetUrl, "_blank");
+      }
+    </script>
+  </body>
+</html>
